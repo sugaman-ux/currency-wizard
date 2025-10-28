@@ -1,0 +1,101 @@
+const exchangeRates = {
+  USD: { EUR: 0.91, GBP: 0.78, INR: 82.54, JPY: 147.52, AUD: 1.49, CAD: 1.38, CHF: 0.90, CNY: 7.30, SGD: 1.36, ZAR: 18.99, NZD: 1.69 },
+  EUR: { USD: 1.10, GBP: 0.85, INR: 91.09, JPY: 162.31, AUD: 1.64, CAD: 1.51, CHF: 0.99, CNY: 7.97, SGD: 1.49, ZAR: 20.88, NZD: 1.86 },
+  GBP: { USD: 1.28, EUR: 1.18, INR: 107.18, JPY: 190.05, AUD: 1.92, CAD: 1.77, CHF: 1.16, CNY: 9.39, SGD: 1.75, ZAR: 24.67, NZD: 2.18 },
+  INR: { USD: 0.012, EUR: 0.011, GBP: 0.0093, JPY: 1.77, AUD: 0.018, CAD: 0.017, CHF: 0.011, CNY: 0.089, SGD: 0.016, ZAR: 0.23, NZD: 0.020 },
+  JPY: { USD: 0.0068, EUR: 0.0062, GBP: 0.0053, INR: 0.56, AUD: 0.010, CAD: 0.0092, CHF: 0.0061, CNY: 0.049, SGD: 0.0092, ZAR: 0.13, NZD: 0.011 },
+  AUD: { USD: 0.67, EUR: 0.61, GBP: 0.52, INR: 55.62, JPY: 92.61, CAD: 0.93, CHF: 0.60, CNY: 4.88, SGD: 0.92, ZAR: 12.86, NZD: 1.13 },
+  CAD: { USD: 0.72, EUR: 0.66, GBP: 0.56, INR: 59.64, JPY: 98.19, AUD: 1.07, CHF: 0.65, CNY: 5.25, SGD: 0.99, ZAR: 13.85, NZD: 1.22 },
+  CHF: { USD: 1.11, EUR: 1.01, GBP: 0.86, INR: 91.00, JPY: 161.05, AUD: 1.67, CAD: 1.54, CNY: 8.08, SGD: 1.52, ZAR: 21.30, NZD: 1.88 },
+  CNY: { USD: 0.14, EUR: 0.13, GBP: 0.11, INR: 11.28, JPY: 20.00, AUD: 0.20, CAD: 0.19, CHF: 0.12, SGD: 0.19, ZAR: 2.64, NZD: 0.23 },
+  SGD: { USD: 0.74, EUR: 0.67, GBP: 0.57, INR: 61.70, JPY: 106.60, AUD: 1.09, CAD: 1.02, CHF: 0.66, CNY: 5.30, ZAR: 13.72, NZD: 1.23 },
+  ZAR: { USD: 0.053, EUR: 0.048, GBP: 0.041, INR: 4.51, JPY: 7.77, AUD: 0.078, CAD: 0.072, CHF: 0.047, CNY: 0.38, SGD: 0.073, NZD: 0.090 },
+  NZD: { USD: 0.59, EUR: 0.54, GBP: 0.46, INR: 49.35, JPY: 86.56, AUD: 0.89, CAD: 0.82, CHF: 0.53, CNY: 4.33, SGD: 0.81, ZAR: 11.12 }
+};
+
+const currencyFacts = [
+  "The US dollar is the world's most widely used currency for international transactions.",
+  "The Euro is used by 19 of the 27 European Union countries.",
+  "The British pound is the world's oldest currency still in use.",
+  "The Indian Rupee is one of the most widely adopted currencies in the world.",
+  "Japanese Yen is the third most traded currency in the world.",
+  "The Australian Dollar is often called the ‘Aussie’ in currency trading.",
+  "The Euro banknotes have 7 different denominations between 5€ and 500€.",
+  "The dollar sign '$' originated from the Spanish peso.",
+  "The Indian Rupee symbol (₹) was officially adopted in 2010.",
+  "The British Pound Sterling’s symbol (£) comes from the Latin word 'libra'.",
+  "Yen coins have been used since the 8th century in Japan.",
+  "Swiss Franc is the official currency of Switzerland and Liechtenstein.",
+  "The smallest Euro coin is 1 cent.",
+  "The Singapore Dollar is often pegged to a basket of currencies.",
+  "Russia uses the Ruble as its currency.",
+  "The Canadian Dollar is known as the ‘Loonie’ due to the loon bird on the $1 coin.",
+  "The first paper money was used in China around 700 AD.",
+  "Zimbabwe dollar experienced hyperinflation in the late 2000s.",
+  "The Euro is governed by the European Central Bank.",
+  "Some countries have currencies named ‘Dollar’ but are unrelated.",
+  "Currencies often depict historical leaders or symbolic monuments.",
+  "Bitcoin is a cryptocurrency and not legal tender yet in most countries.",
+  "Exchange rates fluctuate based on many economic factors.",
+  "Some currencies have been replaced by the Euro in recent decades.",
+  "Currency trading is a huge global market called Forex.",
+  "Australia switched to decimal currency in 1966.",
+  "The US Mint produces billions of coins every year.",
+  "The design of currencies often include anti-counterfeiting features.",
+  "Countries sometimes demonetize old currency notes.",
+  "Commemorative coins are issued to celebrate special events.",
+  "Many currencies use vibrant colors and images of nature.",
+  "The Swiss Franc is considered a ‘safe haven’ currency.",
+  "Currency symbols often derive from their country’s language or history.",
+  "Physical cash is used less due to digital payments.",
+  "Most countries issue both coins and banknotes.",
+  "European countries went through currency unification for the Euro.",
+  "The first ATM was installed in 1967.",
+  "Currencies can depreciate or appreciate over time.",
+  "Collecting old currency is a popular hobby called numismatics.",
+  "Currency festivals are celebrated in some cultures.",
+  "Currency exchange booths are common in tourist areas.",
+  "Currencies have different metallic compositions in coins.",
+  "US Dollar bills are printed in Washington, D.C.",
+  "Currency designs undergo periodic updates for security.",
+  "The Euro replaced many European currencies gradually from 1999.",
+  "Cryptocurrencies are influencing traditional currency markets.",
+  "Currency conversion apps help international travelers.",
+  "Many countries print their currencies with national symbols.",
+  "Some currencies are backed by precious metals or reserves.",
+  "Exchange rates can be fixed or float depending on government policies."
+];
+
+// Display a random currency fact on page load
+function displayRandomFact() {
+  const factIndex = Math.floor(Math.random() * currencyFacts.length);
+  document.getElementById('fact').textContent = "Currency Fact: " + currencyFacts[factIndex];
+}
+
+function convertCurrency() {
+  const amount = parseFloat(document.getElementById('amount').value);
+  const fromCurrency = document.getElementById('fromCurrency').value;
+  const toCurrency = document.getElementById('toCurrency').value;
+  const resultDiv = document.getElementById('result');
+
+  if (isNaN(amount) || amount <= 0) {
+    resultDiv.textContent = "Please enter a valid positive amount.";
+    return;
+  }
+
+  if(fromCurrency === toCurrency) {
+    resultDiv.textContent = "Please select two different currencies.";
+    return;
+  }
+
+  const rate = exchangeRates[fromCurrency][toCurrency];
+  const convertedAmount = (amount * rate).toFixed(2);
+
+  resultDiv.textContent = `${amount} ${fromCurrency} = ${convertedAmount} ${toCurrency}`;
+
+  // Show a new random fact after conversion
+  displayRandomFact();
+}
+
+// Display a fun fact initially
+displayRandomFact();
